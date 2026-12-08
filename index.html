@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cantinho de Estudos Sustentável — Design de Interiores</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-alt: #eef2ee;
+      --text: #1f2923;
+      --text-muted: #526058;
+      --primary: #2d6a4f;
+      --primary-hover: #1b4332;
+      --accent: #d8f3dc;
+      --border: #d5dfd8;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(25, 45, 35, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      color: #fff;
+      padding: 2.5rem 1.25rem 2rem;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    header h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 0.5rem; }
+    header p { max-width: 720px; margin: 0 auto; opacity: 0.92; }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav.tabs button {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.tabs button:hover { background: var(--accent); border-color: var(--primary); }
+    nav.tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    main { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    h2.section-title { font-size: 1.5rem; color: var(--primary-hover); margin-bottom: 0.4rem; }
+    p.section-desc { color: var(--text-muted); margin-bottom: 1.75rem; max-width: 820px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .card h3 { font-size: 1.2rem; color: var(--primary-hover); }
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--accent);
+      color: var(--primary-hover);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      background: var(--surface-alt);
+      padding: 0.75rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .specs div span { display: block; font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; }
+    .specs div strong { font-size: 0.9rem; color: var(--text); }
+    .img-box {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #eef1ef;
+    }
+    .img-box img { width: 100%; height: auto; display: block; }
+    .img-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 0.45rem 0.75rem;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+    }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .checklist li { padding-left: 1.6rem; position: relative; font-size: 0.95rem; }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: bold; }
+    .brick-sim-box { background: #23272a; color: #f1f3f5; border-radius: var(--radius); padding: 1.5rem; margin-top: 1rem; }
+    .brick-wall { display: flex; flex-direction: column; gap: 6px; margin: 1rem 0; overflow-x: auto; padding-bottom: 0.5rem; }
+    .brick-row { display: flex; gap: 6px; }
+    .brick-row.offset { padding-left: 36px; }
+    .brick {
+      width: 72px; height: 32px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; color: #1f2923;
+      cursor: pointer; user-select: none; flex-shrink: 0;
+    }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; margin-top: 0.75rem; }
+    .btn-small { background: var(--primary); color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .btn-small:hover { background: var(--primary-hover); }
+    .report-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+    .report-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .report-header h3 { font-size: 1.05rem; color: var(--primary-hover); }
+    .report-text { background: var(--surface-alt); padding: 1rem; border-radius: 8px; font-size: 0.93rem; white-space: pre-line; border: 1px solid var(--border); }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.88rem; border-top: 1px solid var(--border); background: var(--surface); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Projeto de Extensão II • Design de Interiores</div>
+    <h1>Cantinho de Estudos Sustentável</h1>
+    <p>Soluções compactas, ergonômicas e de baixíssimo custo com reaproveitamento de materiais, pintura à base de cal e biofilia.</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'solucoes')">1. As 3 Soluções</button>
+    <button class="tab-btn" onclick="openTab(event, 'corte')">2. Plano de Corte</button>
+    <button class="tab-btn" onclick="openTab(event, 'pintura')">3. Pintura & Biofilia</button>
+    <button class="tab-btn" onclick="openTab(event, 'relatorio')">4. Relatório Final</button>
+  </nav>
+
+  <main>
+    <section id="solucoes" class="tab-content active">
+      <h2 class="section-title">Três Tipologias Adaptáveis a Qualquer Residência</h2>
+      <p class="section-desc">Projetos dimensionados para quartos pequenos, salas compartilhadas e orçamentos restritos.</p>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">Opção 1 • Quina (90°)</span>
+          <h3>Cantinho de Quina Triangular</h3>
+          <p>Aproveita cantos ociosos usando tampos triangulares reaproveitados: o maior forma a mesa e os menores acima formam as prateleiras.</p>
+          <div class="specs">
+            <div><span>Prof. Central</span><strong>50 a 60 cm</strong></div>
+            <div><span>Catetos</span><strong>71 a 85 cm</strong></div>
+            <div><span>Frente</span><strong>100 a 120 cm</strong></div>
+          </div>
+          <div class="img-box">
+            <img src="Mobiliario_quina_triangular.png" alt="Esquema quina triangular" />
+            <div class="img-caption">Esquema técnico e proporções.</div>
+          </div>
+          <div class="img-box">
+            <img src="Cantinho_quina_triangular.jpg" alt="Cantinho triangular com cal clara" />
+            <div class="img-caption">Ambientação com cal clara, luminária, planta e vela.</div>
+          </div>
+          <div class="img-box">
+            <img src="Cantinho_quina_triangular_colorido.jpg" alt="Cantinho triangular em tijolo colorido" />
+            <div class="img-caption">Versão em tijolo aparente com 4 tons pastéis.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Opção 2 • Parede Reta</span>
+          <h3>Bancada Estilo Coworking</h3>
+          <p>Feita com porta de guarda-roupa ou MDF fixado com mãos-francesas, mais 2 ou 3 prateleiras estreitas acima.</p>
+          <div class="specs">
+            <div><span>Profundidade</span><strong>40 a 45 cm</strong></div>
+            <div><span>Largura</span><strong>60 a 70 cm</strong></div>
+            <div><span>Prateleiras</span><strong>15 a 20 cm</strong></div>
+          </div>
+          <div class="img-box">
+            <img src="Mobiliario_mesa_reta.png" alt="Esquema mesa reta" />
+            <div class="img-caption">Medidas enxutas estilo coworking.</div>
+          </div>
+          <div class="img-box">
+            <img src="Cantinho_mesa_reta_maos_francesas.jpg" alt="Mesa reta com mãos-francesas" />
+            <div class="img-caption">Execução com mãos-francesas e destaque em cal.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Opção 3 • Sem Espaço Fixo</span>
+          <h3>Cantinho Móvel Dobrável</h3>
+          <p>Biombo em "U" feito com caixas de papelão de mercado, decorado com o moodboard do estudante para montar na hora da tarefa.</p>
+          <div class="specs">
+            <div><span>Frente Útil</span><strong>45 a 50 cm</strong></div>
+            <div><span>Abas Laterais</span><strong>25 a 30 cm</strong></div>
+            <div><span>Altura</span><strong>35 a 40 cm</strong></div>
+          </div>
+          <div class="img-box">
+            <img src="Mobiliario_painel_biombo.png" alt="Esquema painel biombo" />
+    <div class="img-caption">Cabe sobre mesas pequenas (ex: mesa de bar de 60 cm).</div>
+          </div>
+          <div class="img-box">
+            <img src="Painel_biombo_mesa.jpg" alt="Painel biombo montado na mesa" />
+            <div class="img-caption">Isolamento visual imediato em ambientes compartilhados.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="corte" class="tab-content">
+      <h2 class="section-title">Plano de Corte & Coleta Gratuita</h2>
+      <p class="section-desc">Aproveitamento de uma folha de porta descartada (210 cm × 80 cm) para montar as estações sem gastar com marcenaria.</p>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">Aproveitamento Diagonal</span>
+          <h3>Corte para Cantinho de Quina</h3>
+          <p>Extrai 1 tampo triangular (catetos de 71–85 cm e frente de 100–120 cm) e 2 prateleiras triangulares menores (15–20 cm).</p>
+          <div class="img-box">
+            <img src="Plano_corte_quina_triangular_em_porta.png" alt="Plano de corte quina" />
+            <div class="img-caption">Esquema de corte na folha de porta de 210 × 80 cm.</div>
+          </div>
+          <div class="img-box">
+            <img src="Visualizacao_cortes_pecas.jpg" alt="Visualização de montagem" />
+            <div class="img-caption">Fixação com sarrafos de apoio e distância de 50 cm entre prateleiras.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Rendimento Coletivo</span>
+          <h3>Corte para Bancada Reta Compacta</h3>
+          <p>Uma porta de 210 × 80 cm rende até <strong>3 conjuntos completos</strong> de bancada (65 × 45 cm) + prateleiras (65 × 18 cm).</p>
+          <div class="img-box">
+            <img src="Plano_corte_mesa_reta_em_porta.png" alt="Plano de corte mesa reta" />
+            <div class="img-caption">Mais de 92% de aproveitamento da chapa.</div>
+          </div>
+          <h3>Onde Coletar Materiais Gratuitos</h3>
+          <ul class="checklist">
+            <li><strong>Marcenarias de bairro:</strong> Retalhos de MDF/compensado e sarrafos de pinus.</li>
+            <li><strong>Caçambas e Ecopontos:</strong> Folhas de porta antigas e laterais de guarda-roupas.</li>
+            <li><strong>Supermercados e lojas:</strong> Caixas de papelão (45–50 cm) para o painel biombo.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="pintura" class="tab-content">
+      <h2 class="section-title">Pintura à Base de Cal & Biofilia</h2>
+      <p class="section-desc">Conforto lumínico e bem-estar sensorial com materiais acessíveis.</p>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">Conforto & Foco</span>
+          <h3>Elementos da Bancada</h3>
+          <div class="img-box">
+            <img src="Conforto_luminico_biofilia.png" alt="Conforto lumínico e biofilia" />
+            <div class="img-caption">Luminária básica focal, vela aromática e planta pequena.</div>
+          </div>
+          <ul class="checklist">
+            <li><strong>Planta de mercado:</strong> Jiboia, espada-de-são-jorge ou suculentas purificam e acalmam.</li>
+            <li><strong>Luminária básica:</strong> Modelos articulados ou de garra evitam sombras no caderno.</li>
+            <li><strong>Vela perfumada:</strong> Cria gatilho olfativo de concentração para o estudo.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">Caiação Econômica</span>
+          <h3>Checklist Seguro da Cal</h3>
+          <ul class="checklist">
+            <li><strong>1. Mistura:</strong> 1 medida de <strong>cal hidratada para pintura</strong> para 2 a 3 de água.</li>
+            <li><strong>2. Fixador:</strong> 150 ml de cola branca escolar (PVA) a cada 2 litros para não soltar pó.</li>
+            <li><strong>3. Aplicação:</strong> Delimite com fita crepe, borrife água na parede e dê 2 a 3 demãos finas.</li>
+            <li><strong>4. Proteção:</strong> Use luvas de borracha, óculos e mantenha o ambiente ventilado.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="brick-sim-box">
+        <h3>Simulador Lúdico: Tijolo à Mostra (4 Cores Pastéis)</h3>
+        <p style="font-size:0.9rem; opacity:0.85;">Cal branca + 3 corantes (azul, vermelho e verde) geram 4 tons (azul, rosa, verde e lilás) sem repetir vizinhos. Clique nos tijolos para testar:</p>
+        <div id="brickWall" class="brick-wall"></div>
+        <div class="sim-controls">
+          <div>Vizinhos iguais: <strong id="conflictCount">0</strong></div>
+          <button class="btn-small" onclick="resetBrickWall()">Restaurar Gabarito Sem Repetição</button>
+        </div>
+        <div class="img-box" style="margin-top:1rem;">
+          <img src="Gabarito_pintura_tijolos.png" alt="Gabarito visual pintura tijolos" />
+          <div class="img-caption">Referência visual do gabarito alternado em 4 cores pastéis.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="relatorio" class="tab-content">
+      <h2 class="section-title">Textos Prontos para o Relatório Final</h2>
+      <p class="section-desc">Clique no botão para copiar cada campo diretamente para o seu documento acadêmico.</p>
+
+      <div class="report-block">
+        <div class="report-header">
+          <h3>1. Metas dos Objetivos de Desenvolvimento Sustentável (ODS)</h3>
+          <button class="btn-small" onclick="copyText('txt-ods', this)">Copiar Texto</button>
+        </div>
+        <div id="txt-ods" class="report-text">• ODS 12 (Consumo e Produção Responsáveis) – Meta 12.5: Até 2030, reduzir substancialmente a geração de resíduos por meio da prevenção, redução, reciclagem e reuso (aplicado ao reaproveitamento de portas de guarda-roupa, retalhos de MDF e caixas de papelão para criação de mobiliário e divisórias de estudo).
+• ODS 11 (Cidades e Comunidades Sustentáveis) – Meta 11.6: Reduzir o impacto ambiental negativo per capita das cidades, incentivando o uso de materiais sustentáveis de baixo impacto, como a pintura à base de cal, e soluções adaptáveis a habitações compactas.</div>
+      </div>
+
+      <div class="report-block">
+        <div class="report-header">
+          <h3>2. Durante a ação</h3>
+          <button class="btn-small" onclick="copyText('txt-durante', this)">Copiar Texto</button>
+        </div>
+        <div id="txt-durante" class="report-text">Foi ministrada uma palestra interativa em sala de aula apresentando três soluções acessíveis e compactas de Design de Interiores para a criação de um "Cantinho de Estudos Sustentável" em casa, adaptadas às diferentes realidades espaciais dos alunos:
+
+1. Cantinho de Quina Triangular: Reaproveitamento de chapas descartadas (como portas antigas) cortadas em triângulos — um maior na altura ergonômica do estudante como mesa (profundidade central de 50 a 60 cm, catetos de 71 a 85 cm e frente de 100 a 120 cm) e outros menores acima como prateleiras (15 a 20 cm), otimizando cantos ociosos.
+2. Cantinho Reto Compacto com Mãos-Francesas: Quando não há quina disponível, sugeriu-se o uso de portas de guarda-roupa ou retalhos de MDF sustentados por mãos-francesas, em dimensões enxutas estilo coworking (40 a 45 cm de profundidade por 60 a 70 cm de largura), acompanhados de 2 a 3 prateleiras superiores mais estreitas (15 a 20 cm).
+3. Cantinho Móvel (Painel Biombo de Isolamento): Para lares sem nenhum espaço fixo disponível, apresentou-se um biombo de mesa dobrável em formato de "U" feito com caixas de papelão gratuitas de supermercado (45 a 50 cm de largura frontal, 25 a 30 cm de abas laterais e 35 a 40 cm de altura), ideal para ser apoiado sobre mesas pequenas (como mesas de jantar ou de bar), funcionando como uma cabine individual onde o aluno cola seu moodboard de interesses e sonhos, monta na hora da tarefa e guarda após o uso.
+
+Para o conforto visual, sensorial e lumínico de todas as propostas, ensinou-se o uso de pintura econômica à base de cal — incluindo uma técnica lúdica para paredes de tijolo à mostra com 4 tons pastéis escolares (azul bebê, rosa bebê, verde bebê e lilás) alternados por gabarito para que tijolos vizinhos não repitam a cor —, além da inserção de uma planta pequena de mercado, vela perfumada e luminária básica acessível.</div>
+      </div>
+
+      <div class="report-block">
+        <div class="report-header">
+          <h3>3. Mudança de estratégia, Resultado e Conclusão</h3>
+          <button class="btn-small" onclick="copyText('txt-res', this)">Copiar Texto</button>
+        </div>
+        <div id="txt-res" class="report-text">MUDANÇA DE ESTRATÉGIA:
+Não houve alteração no objetivo central da atividade; apenas buscou-se ampliar e compactar as soluções práticas durante a explanação para contemplar tanto alunos que dispõem de uma parede ou canto livre quanto aqueles que residem em imóveis muito reduzidos sem mobiliário exclusivo, garantindo que todos tivessem uma alternativa real e viável de implantação.
+
+RESULTADO DA AÇÃO:
+Os estudantes compreenderam como adaptar os conceitos de conforto ambiental, proporção e sustentabilidade à realidade de suas próprias casas. A inclusão das três tipologias compactas (quina triangular, mesa reta com mãos-francesas e painel biombo móvel de papelão) gerou grande engajamento, permitindo que cada aluno identificasse exatamente qual modelo e qual técnica de pintura (cal lisa ou tijolo colorido) melhor se adequa ao seu lar.
+
+CONCLUSÃO:
+A ação extensionista cumpriu plenamente seu propósito social e acadêmico ao democratizar o Design de Interiores por meio de soluções inclusivas, compactas e de baixíssimo custo. O projeto articulou os conteúdos de conforto térmico, lumínico e acústico, especificação de materiais reaproveitados e paisagismo em pequena escala, promovendo bem-estar e melhores condições de aprendizagem para os estudantes.</div>
+      </div>
+
+      <div class="report-block">
